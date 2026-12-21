@@ -1,0 +1,22 @@
+[
+  {
+    "site": "x",
+    "operation": "getUser",
+    "wallMs": 393,
+    "ok": true,
+    "class": "ok",
+    "backend": "api-anything",
+    "verified": true,
+    "responseBytes": 691
+  },
+  {
+    "site": "pinterest",
+    "operation": "searchPins",
+    "wallMs": 953,
+    "ok": true,
+    "class": "ok",
+    "backend": "api-anything",
+    "verified": true,
+    "responseBytes": 4000
+  }
+]

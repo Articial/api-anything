@@ -1,0 +1,189 @@
+{
+  "generatedAt": "2026-10-13T16:58:49.829Z",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "node": "v22.23.2",
+  "methodology": "Three cold CLI trials per arm; three screenshot generation trials; one cold/two warm structured browser trials; three reads use the existing 1000ms API pacing. toolCalls are interface invocation counts, not measured agent turns. Agent tokens, image interpretation and model inference were not measured. This is a localhost screenshot surrogate, not a real agent race. No screenshot bytes or site response bodies are saved.",
+  "observations": [
+    {
+      "name": "existing API Anything cold CLI",
+      "wallMs": 119,
+      "toolCalls": 1,
+      "ok": true,
+      "responseBytes": 86,
+      "measuredAgentTokens": null,
+      "agentCalls": null
+    },
+    {
+      "name": "MacBridge cold CLI",
+      "wallMs": 116,
+      "toolCalls": 1,
+      "ok": true,
+      "responseBytes": 127,
+      "measuredAgentTokens": null,
+      "agentCalls": null
+    },
+    {
+      "name": "existing API Anything cold CLI",
+      "wallMs": 207,
+      "toolCalls": 1,
+      "ok": true,
+      "responseBytes": 86,
+      "measuredAgentTokens": null,
+      "agentCalls": null
+    },
+    {
+      "name": "MacBridge cold CLI",
+      "wallMs": 119,
+      "toolCalls": 1,
+      "ok": true,
+      "responseBytes": 127,
+      "measuredAgentTokens": null,
+      "agentCalls": null
+    },
+    {
+      "name": "existing API Anything cold CLI",
+      "wallMs": 124,
+      "toolCalls": 1,
+      "ok": true,
+      "responseBytes": 86,
+      "measuredAgentTokens": null,
+      "agentCalls": null
+    },
+    {
+      "name": "MacBridge cold CLI",
+      "wallMs": 288,
+      "toolCalls": 1,
+      "ok": true,
+      "responseBytes": 127,
+      "measuredAgentTokens": null,
+      "agentCalls": null
+    },
+    {
+      "name": "screenshot browser surrogate cold",
+      "wallMs": 1509,
+      "toolCalls": 3,
+      "ok": true,
+      "responseBytes": 118,
+      "measuredAgentTokens": null,
+      "agentCalls": null,
+      "imageBytes": 7729,
+      "reliabilityScope": "fixture rendering only; image interpretation unmeasured"
+    },
+    {
+      "name": "screenshot browser surrogate cold",
+      "wallMs": 681,
+      "toolCalls": 3,
+      "ok": true,
+      "responseBytes": 118,
+      "measuredAgentTokens": null,
+      "agentCalls": null,
+      "imageBytes": 7729,
+      "reliabilityScope": "fixture rendering only; image interpretation unmeasured"
+    },
+    {
+      "name": "screenshot browser surrogate cold",
+      "wallMs": 629,
+      "toolCalls": 3,
+      "ok": true,
+      "responseBytes": 118,
+      "measuredAgentTokens": null,
+      "agentCalls": null,
+      "imageBytes": 7729,
+      "reliabilityScope": "fixture rendering only; image interpretation unmeasured"
+    },
+    {
+      "name": "MacBridge structured browser cold",
+      "wallMs": 1963,
+      "toolCalls": 1,
+      "ok": true,
+      "responseBytes": 198,
+      "measuredAgentTokens": null,
+      "agentCalls": null
+    },
+    {
+      "name": "MacBridge structured browser warm",
+      "wallMs": 942,
+      "toolCalls": 1,
+      "ok": true,
+      "responseBytes": 197,
+      "measuredAgentTokens": null,
+      "agentCalls": null
+    },
+    {
+      "name": "MacBridge structured browser warm",
+      "wallMs": 939,
+      "toolCalls": 1,
+      "ok": true,
+      "responseBytes": 197,
+      "measuredAgentTokens": null,
+      "agentCalls": null
+    },
+    {
+      "name": "existing API Anything three separate reads",
+      "wallMs": 2011,
+      "toolCalls": 3,
+      "ok": true,
+      "responseBytes": 287,
+      "measuredAgentTokens": null,
+      "agentCalls": null
+    },
+    {
+      "name": "MacBridge three reads in one workflow",
+      "wallMs": 2018,
+      "toolCalls": 1,
+      "ok": true,
+      "responseBytes": 419,
+      "measuredAgentTokens": null,
+      "agentCalls": null
+    },
+    {
+      "name": "MacBridge verification failure stops batch",
+      "wallMs": 1002,
+      "toolCalls": 1,
+      "ok": true,
+      "responseBytes": 101,
+      "measuredAgentTokens": null,
+      "agentCalls": null,
+      "observedClass": "verification_failed",
+      "requests": 1,
+      "subsequentTasksSkipped": 1
+    },
+    {
+      "name": "MacBridge recovery with corrected assertion",
+      "wallMs": 995,
+      "toolCalls": 1,
+      "ok": true,
+      "responseBytes": 128,
+      "measuredAgentTokens": null,
+      "agentCalls": null
+    },
+    {
+      "name": "MacBridge native Calculator launch/reuse",
+      "wallMs": 205,
+      "toolCalls": 1,
+      "ok": true,
+      "responseBytes": 130,
+      "measuredAgentTokens": null,
+      "agentCalls": null
+    },
+    {
+      "name": "MacBridge native Calculator launch/reuse",
+      "wallMs": 62,
+      "toolCalls": 1,
+      "ok": true,
+      "responseBytes": 129,
+      "measuredAgentTokens": null,
+      "agentCalls": null
+    },
+    {
+      "name": "MacBridge native Calculator launch/reuse",
+      "wallMs": 61,
+      "toolCalls": 1,
+      "ok": true,
+      "responseBytes": 129,
+      "measuredAgentTokens": null,
+      "agentCalls": null
+    }
+  ]
+}

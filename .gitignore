@@ -7,3 +7,5 @@ bench/results/**/raw/
 bench/video/raw*/
 bench/video/frames/
 bench/explore/state/
+
+.local-state/

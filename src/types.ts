@@ -48,6 +48,8 @@ export interface CaptureResult {
   storage?: Record<string, string>;
   /** every URL the page had, history API changes (an SPA's pushState) included: echoes of them are not evidence */
   locations?: string[];
+  /** Optional structured DOM observation from a guarded trigger, without a screenshot. */
+  snapshot?: { title: string; selector: string; count: number; texts: string[] };
 }
 
 /** How to make the site's own frontend fire a request. */

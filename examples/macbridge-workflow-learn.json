@@ -1,0 +1,18 @@
+{
+  "execution": {
+    "tasks": [
+      {"action":{"kind":"native","command":"apps","bundleId":"com.apple.calculator"},"verify":{"path":"count","equals":1}}
+    ]
+  },
+  "definition": {
+    "schemaVersion":1,
+    "id":"calculator-running",
+    "description":"Verify that Calculator is running using native application metadata",
+    "context":{"bundleId":"com.apple.calculator"},
+    "parameters":{},
+    "preconditions":[],
+    "postconditions":[{"action":{"kind":"native","command":"apps","bundleId":"com.apple.calculator"},"verify":{"path":"count","equals":1}}],
+    "risk":"read"
+  },
+  "bindings":{}
+}

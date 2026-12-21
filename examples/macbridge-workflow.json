@@ -1,0 +1,1 @@
+{"tasks":[{"action":{"kind":"operation","site":"x","operation":"getUser","args":{"screen_name":"nasa"}},"verify":{"path":"rest_id"}},{"action":{"kind":"operation","site":"pinterest","operation":"searchPins","args":{"query":"home library"}},"verify":{"path":"[0].id"}}]}

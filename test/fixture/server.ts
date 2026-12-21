@@ -381,6 +381,25 @@ export async function startFixture(): Promise<Fixture> {
       }
       return json(res, 200, { data: { items: ["behind the wall"] } });
     }
+    if (p === "/api/macbridge-form" && req.method === "POST")
+      return json(res, 200, { value: new URLSearchParams(body).get("name") });
+    if (p === "/macbridge-form")
+      return html(
+        200,
+        `<html><head><title>Local MacBridge form</title></head><body>
+      <form id="form"><label for="name">${u.searchParams.has("changed") ? "Updated name" : "Name"}</label><input id="name"><button type="submit">Submit</button></form><output id="result">Ready</output>
+      <script>document.getElementById('form').onsubmit=async e=>{e.preventDefault();const r=await fetch('/api/macbridge-form',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({name:document.getElementById('name').value})});const v=await r.json();document.getElementById('result').textContent=v.value;};</script>
+      </body></html>`,
+      );
+    if (p === "/api/macbridge-write" && req.method === "POST") return json(res, 200, { success: true });
+    if (p === "/macbridge")
+      return html(
+        200,
+        `<html><head><title>MacBridge fixture</title></head><body><pre id="results">Loading</pre><script>
+        fetch('/api/scoped?q=' + new URLSearchParams(location.search).get('q')).then(r => r.json())
+          .then(v => document.getElementById('results').textContent = JSON.stringify(v.data));
+      </script></body></html>`,
+      );
     if (p === "/api/scoped")
       return json(res, 200, {
         data: { results: [`${u.searchParams.get("q")} one`, `${u.searchParams.get("q")} two`] },

@@ -21,6 +21,10 @@ const originPages = new Map<string, Page>();
 // relaunch anyway), and a second process waits up to LOCK_WAIT_MS for it.
 const IDLE_CLOSE_MS = 3_000;
 const LOCK_WAIT_MS = 15_000;
+function browserIdleMs(): number {
+  const configured = Number(process.env.API_ANYTHING_BROWSER_IDLE_MS);
+  return Number.isInteger(configured) && configured >= 1000 && configured <= 300_000 ? configured : IDLE_CLOSE_MS;
+}
 const LOCKED = /ProcessSingleton|profile (directory )?is already in use|SingletonLock/i;
 
 /** Another process holds api-anything's browser profile. */
@@ -45,7 +49,7 @@ let users = 0;
 let idleTimer: NodeJS.Timeout | undefined;
 function scheduleIdleClose(): void {
   clearTimeout(idleTimer);
-  idleTimer = setTimeout(() => void (users === 0 && closeBrowser()), IDLE_CLOSE_MS);
+  idleTimer = setTimeout(() => void (users === 0 && closeBrowser()), browserIdleMs());
   idleTimer.unref();
 }
 /** Mark the browser busy; the returned function releases it (and starts the idle clock). */
@@ -560,6 +564,8 @@ export interface TriggerOptions {
   match?: (e: Exchange) => boolean;
   /** extra wait after the network first goes quiet (default 300) */
   settleMs?: number;
+  /** Read up to five matching DOM texts while the guarded page is still alive. */
+  snapshot?: string;
   /** overall budget; also the per-action Playwright timeout (default 30000) */
   timeoutMs?: number;
 }
@@ -1017,7 +1023,17 @@ export async function runTrigger(o: TriggerOptions): Promise<CaptureResult> {
       ),
       {},
     );
+    let snapshot: CaptureResult["snapshot"];
+    if (o.snapshot) {
+      const locator = page.locator(o.snapshot);
+      const count = await within(locator.count(), 0);
+      const texts: string[] = [];
+      for (let i = 0; i < Math.min(count, 5); i++)
+        texts.push((await locator.nth(i).innerText({ timeout: Math.max(1, deadline - Date.now()) })).slice(0, 500));
+      snapshot = { title: await within(page.title(), ""), selector: o.snapshot, count, texts };
+    }
     return {
+      ...(snapshot ? { snapshot } : {}),
       exchanges,
       cookies: siteCookies(await ctx.cookies(), o.url),
       finalUrl: page.url(),

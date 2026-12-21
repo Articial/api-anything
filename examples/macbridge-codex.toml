@@ -1,0 +1,9 @@
+# Build first with npm run build; replace the absolute paths for your machine.
+[mcp_servers.macbridge]
+command = "/absolute/path/to/node"
+args = ["/absolute/path/to/api-everything/dist/macbridge/cli.js", "mcp"]
+startup_timeout_sec = 10
+tool_timeout_sec = 90
+
+[mcp_servers.macbridge.env]
+MACBRIDGE_HOME = "/absolute/path/to/api-everything/.local-state/macbridge"

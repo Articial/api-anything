@@ -1,0 +1,1 @@
+{"action":{"kind":"native","command":"inspect","bundleId":"com.apple.calculator","selector":{"role":"AXWindow"},"depth":4,"limit":80},"verify":{"path":"count","equals":1}}

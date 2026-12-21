@@ -5,7 +5,8 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "api-anything": "dist/cli.js"
+    "api-anything": "dist/cli.js",
+    "macbridge": "dist/macbridge/cli.js"
   },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -23,20 +24,25 @@
     "LICENSE",
     "examples",
     "docs/*.md",
-    "CONTRIBUTING.md"
+    "CONTRIBUTING.md",
+    "native",
+    "scripts/build-native.mjs"
   ],
   "engines": {
     "node": ">=22.13.0"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node scripts/build-native.mjs",
     "prepare": "tsc -p tsconfig.build.json",
     "cli": "tsx src/cli.ts",
     "test": "node --import tsx --test test/*.test.ts test/edge/*.test.ts",
     "check": "tsc -p tsconfig.json",
     "lint": "biome ci .",
     "format": "biome check --write .",
-    "demo": "node examples/research.mjs"
+    "demo": "node examples/research.mjs",
+    "macbridge": "node --import tsx src/macbridge/cli.ts",
+    "bench:macbridge": "node --import tsx bench/macbridge.mjs",
+    "build:native": "node scripts/build-native.mjs"
   },
   "keywords": [
     "api",

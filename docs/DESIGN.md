@@ -526,6 +526,11 @@ send a request again (its own scripts, a retry after a navigation or a connectio
   changes included) as the capture's `locations`.
 - A browser locks a profile to one process. The browser is released after 3 s idle, and a second
   process waits up to 15 s for the profile before it fails with a short hint. SIGTERM exits.
+  `API_ANYTHING_BROWSER_IDLE_MS` optionally sets the idle grace to 1,000–300,000 ms; invalid values
+  retain 3 s. The additive MacBridge entry point uses 60 s in its own dedicated store. A trigger
+  may request a compact DOM `snapshot` by selector (count, title, at most five texts of 500 chars),
+  read while its capture guards are still active, before its pages close. No screenshot is taken.
+  See [MacBridge](MACBRIDGE.md) for its separate approval and session policies.
 - After every browser run, cookies are exported (full Playwright cookie objects) to
   `~/.api-anything/sessions/<site>.json`, together with session values seen in captured headers.
 - `softFrom` loads the neutral page, then navigates in-app: a link the app rendered is clicked
@@ -688,3 +693,13 @@ independent alternative.
 TLS impersonation transports, CAPTCHA solving, signature reimplementation, seroval parsing,
 a hosted registry or marketplace, typed-client codegen, and Windows app-bound cookie decryption
 (login falls back to `--window` there).
+
+## MacBridge local automation (additive)
+
+MacBridge retains the API Anything ladder, credential refs, reactive healing and write rules.
+Its optional Swift helper uses a versioned private JSON channel for structured native macOS
+actions, with TCC/lock/Secure Input checks and no coordinate selectors. UI mutation receipts
+and exact workflow revisions/parameters are enforced outside site specs. A private SQLite
+registry stores reviewed workflow templates and metadata-only outcomes; typed content,
+credentials and observations do not become site specs or persisted workflow literals.
+See [Phases 2–3](MACBRIDGE-PHASE23.md) for the contracts, verification and remaining blockers.

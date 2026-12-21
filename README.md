@@ -193,3 +193,17 @@ window. [Details](docs/REFERENCE.md#logging-in)
 [Contributing](CONTRIBUTING.md)
 
 MIT licensed.
+
+## MacBridge (local macOS automation)
+
+MacBridge adds a small MCP/CLI interface for existing API operations, guarded browser discovery
+and DOM reads, workflow verification, and a native Calculator workflow. It uses a dedicated
+profile and requires per-action approval receipts for writes. Run `npm run build` and
+`npm run macbridge -- doctor`; see [setup and limits](docs/MACBRIDGE.md) and
+[benchmark comparison](docs/MACBRIDGE-BENCHMARK.md).
+
+MacBridge Phases 2–3 add a system Swift AX helper and a private SQLite registry for reviewed,
+parameterized workflow replay. See the [feature/permission matrix](docs/MACBRIDGE-PHASE23.md)
+and [measured replay comparison](docs/MACBRIDGE-PHASE23-BENCHMARK.md). Native UI acceptance
+tests are blocked until Accessibility is authorized; no permissions are changed automatically.
+See the [MacBridge handover](docs/MACBRIDGE-HANDOVER.md) for maintainer setup and remaining checks.
