@@ -29,6 +29,10 @@ uses plain HTTP when it can, falls back to the browser when needed, and can repa
 when a site changes. For a site you are signed in to, it can [use the sign-in you already
 have](#sites-you-are-signed-in-to). Calls run on your machine, not through the shared catalog.
 
+## About this repository
+
+This repository is Articial's fork of [goodnight000/api-anything](https://github.com/goodnight000/api-anything), originally developed by Charles Zheng. The upstream documentation, installation instructions, package badges, benchmarks and credits below are retained as upstream references. The default branch should not be treated as a separately published Articial package.
+
 <p align="center">
   <img alt="Two agents given the same Google Flights question. The one driving a browser takes 51.1 s for five dates; the one using API Anything takes 23.0 s." src="docs/media/agent-race.gif" width="860">
   <br>
